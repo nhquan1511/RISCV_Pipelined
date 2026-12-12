@@ -30,10 +30,10 @@ module dmem #(
   wire [8:0] addradd1;
   wire       wraparound_detect;
   add_subtract #(
-    .WIDTH(9)
+    .WIDTH(14)
   ) add1 (
     .a_i(addr_i[15:2]),
-    .b_i(9'd1),
+    .b_i(14'd1),
     .mode_i(1'b0),
     .s_o(addradd1),
     .cout_o(wraparound_detect),
