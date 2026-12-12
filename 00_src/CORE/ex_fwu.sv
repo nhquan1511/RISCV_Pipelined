@@ -32,9 +32,9 @@ module ex_fwu (
   assign b2_condition = &(~(mem_wb_rd ^ id_ex_rs2)) & mem_wb_en;  // rd = rs2
 
   always_comb begin
-    forward_a[1] = a1_condition;  
-    forward_a[0] = a2_condition & ~a1_condition;
-    forward_b[1] = b1_condition;
-    forward_b[0] = b2_condition & ~b1_condition;
+    forward_a[0] = a1_condition;  
+    forward_a[1] = a2_condition & ~a1_condition;
+    forward_b[0] = b1_condition;
+    forward_b[1] = b2_condition & ~b1_condition;
   end
 endmodule
