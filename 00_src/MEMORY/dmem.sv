@@ -27,7 +27,7 @@ module dmem #(
   reg temp2 [0:WORDS-1];
   reg wr    [0:WORDS-1];
 
-  wire [8:0] addradd1;
+  wire [13:0] addradd1;
   wire       wraparound_detect;
   add_subtract #(
     .WIDTH(14)
