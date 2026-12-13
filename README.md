@@ -57,9 +57,41 @@ All tests in the `isa_4b.hex` test suite passed successfully.
 
 The branch misprediction rate is specific to the ISA test workload, which contains frequent jump instructions for function calls and printing test results.
 
-## Project Status
+## Performance Comparison: Single-Cycle vs. Pipelined CPU
 
-RTL implementation and ISA test-suite verification completed successfully.
+| Metric | Single-Cycle | 5-Stage Pipelined |
+|---|---:|---:|
+| Maximum Clock Frequency (Fmax) | 43 MHz | 94.95 MHz |
+| Minimum Clock Period | 23.26 ns | 10.53 ns |
+| Cycles Per Instruction (CPI) | 1.00 | 1.58 |
+| Instructions Per Cycle (IPC) | 1.00 | 0.63 |
+| Estimated Throughput | 43.00 MIPS | 60.05 MIPS |
+
+### Performance Improvements
+
+- **Maximum clock frequency:** 2.21× higher (+120.8%).
+- **Minimum clock period:** Reduced by 54.7%.
+- **Instruction throughput:** 1.40× higher (+39.7%).
+
+The five-stage pipelined architecture achieves a higher
+clock frequency by dividing instruction execution into
+smaller stages.
+
+However, load-use stalls and branch mispredictions reduce
+the IPC below the theoretical maximum of 1.0.
+
+### Measurement Conditions
+
+- Timing analysis: Quartus Prime Timing Analyzer.
+- Functional simulation: Synopsys VCS.
+- Test program: isa_4b.hex.
+- Workload: 4,825 instructions.
+- Branch prediction: Static Predict-Not-Taken.
+
+Throughput and execution time are estimated using the
+reported Fmax and simulated instruction counts, assuming
+one cycle per instruction for the single-cycle CPU.
+Full timing closure has not yet been confirmed.
 
 ## Future Improvements
 
