@@ -15,12 +15,9 @@ The processor consists of five pipeline stages:
 ## Features
 
 - RV32I integer instruction support.
-- Static Predict-Not-Taken branch prediction.
+- Static Predict-Not-Taken branch prediction. (Flush when mispredict)
 - Branch and jump resolution in the ID stage.
-- Pipeline flushing on branch misprediction.
-- Data forwarding to both ID and EX stages.
 - Hazard detection with a one-cycle load-use stall.
-- MEM-stage load-data forwarding.
 - Separate instruction and data memories to avoid structural hazards.
 - Misaligned memory access support, including accesses across two memory words.
 - Memory-mapped I/O.
@@ -59,39 +56,39 @@ The branch misprediction rate is specific to the ISA test workload, which contai
 
 ## Performance Comparison: Single-Cycle vs. Pipelined CPU
 
+Both CPU architectures were compiled using the same FPGA device,
+Quartus Prime Pro edition, and memory capacity to ensure a
+fair comparison.
+
 | Metric | Single-Cycle | 5-Stage Pipelined |
 |---|---:|---:|
-| Maximum Clock Frequency (Fmax) | 43 MHz | 94.95 MHz |
-| Minimum Clock Period | 23.26 ns | 10.53 ns |
-| Cycles Per Instruction (CPI) | 1.00 | 1.58 |
-| Instructions Per Cycle (IPC) | 1.00 | 0.63 |
-| Estimated Throughput | 43.00 MIPS | 60.05 MIPS |
+| Maximum Clock Frequency (Fmax) | 77.46 MHz | 97.56 MHz |
+| Minimum Clock Period | 12.91 ns | 10.25 ns |
+| Theoretical Maximum IPC | 1.00 | 1.00 |
 
 ### Performance Improvements
 
-- **Maximum clock frequency:** 2.21× higher (+120.8%).
-- **Minimum clock period:** Reduced by 54.7%.
-- **Instruction throughput:** 1.40× higher (+39.7%).
+- Maximum clock frequency increased by **25.95%**.
+- Minimum clock period reduced by **20.60%**.
 
-The five-stage pipelined architecture achieves a higher
-clock frequency by dividing instruction execution into
-smaller stages.
+The five-stage pipelined architecture achieves a higher clock
+frequency by dividing instruction execution into smaller stages,
+reducing the critical path delay.
 
-However, load-use stalls and branch mispredictions reduce
-the IPC below the theoretical maximum of 1.0.
+### Performance Considerations
 
-### Measurement Conditions
+The actual performance of the pipelined CPU depends on the
+instruction workload, data hazards, load-use stalls, and branch
+mispredictions.
 
-- Timing analysis: Quartus Prime Timing Analyzer.
-- Functional simulation: Synopsys VCS.
-- Test program: isa_4b.hex.
-- Workload: 4,825 instructions.
-- Branch prediction: Static Predict-Not-Taken.
+To outperform the single-cycle CPU at their respective maximum
+clock frequencies, the pipelined CPU requires an average IPC
+greater than 0.794.
 
-Throughput and execution time are estimated using the
-reported Fmax and simulated instruction counts, assuming
-one cycle per instruction for the single-cycle CPU.
-Full timing closure has not yet been confirmed.
+The IPC of 0.63 obtained from the `isa_4b.hex` test suite is
+workload-specific. This test suite is designed for functional
+verification rather than performance benchmarking and contains
+frequent control-flow instructions.
 
 ## Future Improvements
 
