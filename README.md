@@ -75,21 +75,6 @@ The five-stage pipelined architecture achieves a higher clock
 frequency by dividing instruction execution into smaller stages,
 reducing the critical path delay.
 
-### Performance Considerations
-
-The actual performance of the pipelined CPU depends on the
-instruction workload, data hazards, load-use stalls, and branch
-mispredictions.
-
-To outperform the single-cycle CPU at their respective maximum
-clock frequencies, the pipelined CPU requires an average IPC
-greater than 0.794.
-
-The IPC of 0.63 obtained from the `isa_4b.hex` test suite is
-workload-specific. This test suite is designed for functional
-verification rather than performance benchmarking and contains
-frequent control-flow instructions.
-
 ## Future Improvements
 
 - Dynamic branch prediction.
