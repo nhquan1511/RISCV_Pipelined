@@ -25,7 +25,7 @@ module id_fwu (
   wire ex_mem_en;
   wire mem_wb_en;
   assign id_ex_en   = id_ex_regwrite  & ~id_ex_memread  & (|id_ex_rd);
-  assign ex_mem_en  = ex_mem_regwrite & ~ex_mem_memread & (|ex_mem_rd);
+  assign ex_mem_en  = ex_mem_regwrite & (|ex_mem_rd);
   assign mem_wb_en  = mem_wb_regwrite & (|mem_wb_rd);
 
   wire a1_condition;

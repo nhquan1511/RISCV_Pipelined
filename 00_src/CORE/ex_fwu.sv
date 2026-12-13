@@ -1,6 +1,6 @@
 // Forwarding Unit (EX forwarding)
 // Module: Forwarding Unit
-// 25/10/2026
+// 13/12/2026
 //=====================================
 module ex_fwu (
   input   logic [4:0]  id_ex_rs1,

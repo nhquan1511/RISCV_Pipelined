@@ -67,7 +67,8 @@ module pipeline_core #(
   wire [WIDTH-1:0] r2_alu;
 
   // MEM Stage Signals
-  
+  wire [WIDTH-1:0] mem_wb_pc_debug;  // Debug PC from MEM/WB pipeline register
+
   // WB Stage Signals
   wire [WIDTH-1:0] temp_wb1     [0:1];   // WB Mux 1 inputs
   wire [WIDTH-1:0] temp_wb2     [0:1];   // WB Mux 2 inputs
@@ -178,14 +179,14 @@ module pipeline_core #(
     case (id_forward_a)
       2'b00: id_ex_d.r1 = r1_regfile;
       2'b01: id_ex_d.r1 = ex_mem_d.alu_result;
-      2'b10: id_ex_d.r1 = ex_mem_q.alu_result;
+      2'b10: id_ex_d.r1 = ex_mem_q.memread ? mem_wb_d.load_data : ex_mem_q.alu_result;
       2'b11: id_ex_d.r1 = d_regfile;
       default: id_ex_d.r1 = r1_regfile;
     endcase
     case (id_forward_b)
       2'b00: id_ex_d.r2 = r2_regfile;
       2'b01: id_ex_d.r2 = ex_mem_d.alu_result;
-      2'b10: id_ex_d.r2 = ex_mem_q.alu_result;
+      2'b10: id_ex_d.r2 = ex_mem_q.memread ? mem_wb_d.load_data : ex_mem_q.alu_result;
       2'b11: id_ex_d.r2 = d_regfile;
       default: id_ex_d.r2 = r2_regfile;
     endcase
@@ -406,6 +407,7 @@ module pipeline_core #(
 
   // Debug Signals
   assign mem_wb_d.pc = ex_mem_q.pc;
+  assign mem_wb_pc_debug = ex_mem_q.pc;           // Debug PC from MEM/WB pipeline register
   assign mem_wb_d.insn_vld = ex_mem_q.insn_vld;
   assign mem_wb_d.ctrl = ex_mem_q.ctrl;
   assign mem_wb_d.mispred = ex_mem_q.mispred;
