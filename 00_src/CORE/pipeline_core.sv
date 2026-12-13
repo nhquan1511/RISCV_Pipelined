@@ -67,7 +67,6 @@ module pipeline_core #(
   wire [WIDTH-1:0] r2_alu;
 
   // MEM Stage Signals
-  wire [WIDTH-1:0] mem_wb_pc_debug;  // Debug PC from MEM/WB pipeline register
 
   // WB Stage Signals
   wire [WIDTH-1:0] temp_wb1     [0:1];   // WB Mux 1 inputs
@@ -407,7 +406,6 @@ module pipeline_core #(
 
   // Debug Signals
   assign mem_wb_d.pc = ex_mem_q.pc;
-  assign mem_wb_pc_debug = ex_mem_q.pc;           // Debug PC from MEM/WB pipeline register
   assign mem_wb_d.insn_vld = ex_mem_q.insn_vld;
   assign mem_wb_d.ctrl = ex_mem_q.ctrl;
   assign mem_wb_d.mispred = ex_mem_q.mispred;
