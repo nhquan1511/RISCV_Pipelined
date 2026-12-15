@@ -62,14 +62,14 @@ fair comparison.
 
 | Metric | Single-Cycle | 5-Stage Pipelined |
 |---|---:|---:|
-| Maximum Clock Frequency (Fmax) | 77.46 MHz | 97.56 MHz |
-| Minimum Clock Period | 12.91 ns | 10.25 ns |
+| Maximum Clock Frequency (Fmax) | 77.46 MHz | 98.56 MHz |
+| Minimum Clock Period | 12.91 ns | 10.15 ns |
 | Theoretical Maximum IPC | 1.00 | 1.00 |
 
 ### Performance Improvements
 
-- Maximum clock frequency increased by **25.95%**.
-- Minimum clock period reduced by **20.60%**.
+- Maximum clock frequency increased by **27.24%**.
+- Minimum clock period reduced by **21.41%**.
 
 The five-stage pipelined architecture achieves a higher clock
 frequency by dividing instruction execution into smaller stages,

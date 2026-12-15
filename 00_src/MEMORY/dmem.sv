@@ -4,7 +4,7 @@
 // Updated: 12/12/2026
 //==============================
 module dmem #(
-  parameter WORDS = 16384, WIDTH = 32
+  parameter WORDS = 12, WIDTH = 32
 )(
   input  wire [WIDTH-1:0] addr_i,
   input  wire             clk_i,
