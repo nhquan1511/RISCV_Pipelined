@@ -19,12 +19,12 @@ module alu #(
   add_subtract #(
   .WIDTH(WIDTH)
   ) as (
-  .a_i   (r1_i),
-  .b_i   (r2_i),
-  .mode_i(aluctrl_i[0]), // 0 is add, 1 is subtract
-  .s_o   (add_subtract_result),
-  .cout_o(add_subtract_cout),
-  .overflow_o(overflow)
+    .a_i   (r1_i),
+    .b_i   (r2_i),
+    .mode_i(aluctrl_i[0]), // 0 is add, 1 is subtract
+    .s_o   (add_subtract_result),
+    .cout_o(add_subtract_cout),
+    .overflow_o(overflow)
   );
 //========================================
   wire [WIDTH-1:0] temp_slt;
@@ -37,11 +37,11 @@ module alu #(
   barrel_shifter #(
   .WIDTH(WIDTH)
   ) bs (
-  .r1_i(r1_i), 
-  .r2_i(r2_i),
-  .dir_i(aluctrl_i[2]), // 0: left shift, 1: right shift
-  .arith_i(aluctrl_i[3]), // 0: logical shift, 1: arithmetic shift
-  .y_o(shift_result)
+    .r1_i(r1_i), 
+    .r2_i(r2_i),
+    .dir_i(aluctrl_i[2]), // 0: left shift, 1: right shift
+    .arith_i(aluctrl_i[3]), // 0: logical shift, 1: arithmetic shift
+    .y_o(shift_result)
   );
   
 //========================================
@@ -67,8 +67,8 @@ module alu #(
   mux_161 #(
   .WIDTH(WIDTH)
   ) m (
-  .i_i(temp_result),
-  .s_i(aluctrl_i[3:0]),
-  .y_o(result_o)
+    .i_i(temp_result),
+    .s_i(aluctrl_i[3:0]),
+    .y_o(result_o)
   );
 endmodule

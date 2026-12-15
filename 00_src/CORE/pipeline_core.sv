@@ -55,14 +55,10 @@ module pipeline_core #(
   // EX Stage Signals
   wire [1:0]       ex_forward_a;            // Forwarding Mux 1 select
   wire [1:0]       ex_forward_b;            // Forwarding Mux 2 select
-  wire [WIDTH-1:0] temp1_o      [0:3];   // Forwarding Mux 1 inputs
-  wire [WIDTH-1:0] temp2_o      [0:3];   // Forwarding Mux 2 inputs
-  wire [WIDTH-1:0] r1_forwarded;
-  wire [WIDTH-1:0] r2_forwarded;
-  wire [WIDTH-1:0] temp_ui      [0:1];   // Upper Mux inputs
+  logic [WIDTH-1:0] r1_forwarded;
+  logic [WIDTH-1:0] r2_forwarded;
   wire [WIDTH-1:0] temp_alusrc1 [0:1];   // ALU Src1 Mux inputs
   wire [WIDTH-1:0] temp_alusrc2 [0:1];   // ALU Src2 Mux inputs
-  wire [WIDTH-1:0] ui;
   wire [WIDTH-1:0] r1_alu;
   wire [WIDTH-1:0] r2_alu;
 
@@ -309,36 +305,26 @@ module pipeline_core #(
     .forward_b(ex_forward_b)
   );
 
-  assign temp1_o[0] = id_ex_q.r1;
-  assign temp1_o[1] = ex_mem_q.alu_result;
-  assign temp1_o[2] = d_regfile;
-  assign temp1_o[3] = 32'b0;
-  mux_41 forwarding1 (
-    .i_i(temp1_o),
-    .s_i(ex_forward_a),
-    .y_o(r1_forwarded)
-  );
+  always_comb begin
+    case (ex_forward_a)
+      2'b00: r1_forwarded = id_ex_q.r1;
+      2'b01: r1_forwarded = ex_mem_q.alu_result;
+      2'b10: r1_forwarded = d_regfile;
+      2'b11: r1_forwarded = id_ex_q.r1;
+      default: r1_forwarded = id_ex_q.r1;
+    endcase
 
-  assign temp2_o[0] = id_ex_q.r2;
-  assign temp2_o[1] = ex_mem_q.alu_result;
-  assign temp2_o[2] = d_regfile;
-  assign temp2_o[3] = 32'b0;
-  mux_41 forwarding2 (
-    .i_i(temp2_o),
-    .s_i(ex_forward_b),
-    .y_o(r2_forwarded)
-  );
-
-  assign temp_ui[0] = id_ex_q.pc;
-  assign temp_ui[1] = 32'b0;
-  mux_21 u_ui (
-    .i_i(temp_ui),
-    .s_i(id_ex_q.uppersel),
-    .y_o(ui)
-  );
+    case (ex_forward_b)
+      2'b00: r2_forwarded = id_ex_q.r2;
+      2'b01: r2_forwarded = ex_mem_q.alu_result;
+      2'b10: r2_forwarded = d_regfile;
+      2'b11: r2_forwarded = id_ex_q.r2;
+      default: r2_forwarded = id_ex_q.r2;
+    endcase
+  end
 
   assign temp_alusrc1[0] = r1_forwarded;
-  assign temp_alusrc1[1] = ui;
+  assign temp_alusrc1[1] = id_ex_q.uppersel ? 32'b0 : id_ex_q.pc;
   mux_21 u_alusrc1 (
     .i_i(temp_alusrc1),
     .s_i(id_ex_q.alusrc1),

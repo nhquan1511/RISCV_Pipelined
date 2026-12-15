@@ -7,7 +7,7 @@ module aluctrl (
   input  wire [6:0] funct7_i,
   input  wire [2:0] funct3_i,
   input  wire [1:0] aluop_i,
-  output wire  [3:0] aluctrl_o
+  output wire [3:0] aluctrl_o
 );
 //========================================
   wire add_detect;
